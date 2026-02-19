@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background: linear-gradient(135deg,#ffd6e8,#ffeaf4);
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100%;
+position:absolute;
+top:0;
+left:0;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+animation:fade 1s ease;
+}
+
+.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.card{
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+max-width:600px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:20px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1a66;
+}
+
+h1{
+margin-bottom:15px;
+color:#d6006e;
+}
+
+p{
+margin:10px 0;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<audio id="bgmusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 0 START -->
+<div class="page active" id="start">
+<div class="card">
+<h1>Hey ❤️</h1>
+<p>Click below to start something special ✨</p>
+<button onclick="startSite()">Start</button>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div class="card">
+<h1>A Small Question For You 💭</h1>
+<p>What is your biggest fear?</p>
+<button onclick="fear()">Fear of anyone</button>
+<button onclick="fear()">Fear of losing someone</button>
+<button onclick="fear()">Fear of family</button>
+<button onclick="fear()">Fear of anything else</button>
+<p id="fearAnswer"></p>
+<button onclick="nextPage(2)">Next ❤️</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="card">
+<h1>All The Best For Your Hindi Paper 📚❤️</h1>
+<p>You are intelligent and you write beautifully.</p>
+<p>You will score amazing marks.</p>
+<p>Trust yourself. I believe in you.</p>
+<p>You are born to shine ✨</p>
+<button onclick="nextPage(3)">Next 💕</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="card">
+<h1>Little Fun Before Exam 😄</h1>
+<p>Are you ready to rock tomorrow?</p>
+<p>Who is the smartest girl I know?</p>
+<p>Should I already be proud of you?</p>
+<button onclick="surprise()">Secret Surprise 🎁</button>
+<p id="surpriseText"></p>
+<button onclick="nextPage(4)">Next 💖</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="card">
+<h1>Something From My Heart ❤️</h1>
+<p>You are very kind. I like your nature very much.</p>
+<p>The way you always help others makes you different from other girls.</p>
+<p>You are the best.</p>
+<p>I know nobody is perfect in this world…</p>
+<p>But mummy kasam, you are perfect for me.</p>
+<p>I have seen many people in school and college,</p>
+<p>but your vibe and your nature are the best in the world,</p>
+<p>in the universe, in the whole galaxy and beyond space.</p>
+<button onclick="nextPage(5)">Next ❤️</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="card">
+<h1>Thank You ❤️</h1>
+<p>Thank you for improving me.</p>
+<p>You changed me a lot.</p>
+<p>You made me better.</p>
+<p>Thank you so much for being you 💕</p>
+<button onclick="restart()">Always Proud Of You ❤️</button>
+</div>
+</div>
+
+<script>
+function startSite(){
+document.getElementById("start").classList.remove("active");
+document.getElementById("page1").classList.add("active");
+document.getElementById("bgmusic").play();
+}
+
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+}
+
+function restart(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("start").classList.add("active");
+}
+
+function fear(){
+document.getElementById("fearAnswer").innerHTML=
+"Tumhe kyu fear hoga? Tum to Sherni ho 🦁✨ You are stronger than your fears ❤️";
+}
+
+function surprise(){
+document.getElementById("surpriseText").innerHTML=
+"Someone is already proud of you ❤️";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+10+"px";
+document.querySelector(".hearts").appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
